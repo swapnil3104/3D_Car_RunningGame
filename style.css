@@ -1,0 +1,319 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #232526 0%, #414345 100%);
+    font-family: 'Orbitron', Arial, sans-serif;
+    overflow: hidden;
+}
+
+#gameContainer {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+#hud {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    background: rgba(30, 30, 30, 0.85);
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+    padding: 18px 32px;
+    color: #fff;
+    font-size: 22px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    letter-spacing: 2px;
+    border: 2px solid #00eaff;
+    min-width: 120px;
+    align-items: flex-start;
+}
+
+#hud div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+#hud span {
+    font-size: 28px;
+    color: #00eaff;
+    font-weight: bold;
+    margin-top: 2px;
+}
+
+#gameOver {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    text-align: center;
+    color: #fff;
+    z-index: 200;
+    display: none;
+    background: rgba(20, 20, 30, 0.97);
+    padding: 40px 60px 30px 60px;
+    border-radius: 18px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.7);
+    border: 3px solid #ff4444;
+    animation: popIn 0.5s cubic-bezier(.68, -0.55, .27, 1.55);
+}
+
+@keyframes popIn {
+    0% {
+        transform: translate(-50%, -50%) scale(0.7);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+#gameOver h2 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    letter-spacing: 3px;
+    color: #ff4444;
+    text-shadow: 0 2px 8px #000;
+}
+
+#gameOver p {
+    font-size: 1.3em;
+    margin: 10px 0;
+}
+
+#restartBtn {
+    background: linear-gradient(90deg, #ff4444 0%, #ff8800 100%);
+    color: white;
+    border: none;
+    padding: 18px 50px;
+    font-size: 1.2em;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 25px;
+    font-family: 'Orbitron', Arial, sans-serif;
+    font-weight: bold;
+    letter-spacing: 2px;
+    box-shadow: 0 2px 12px rgba(255, 68, 68, 0.2);
+    transition: background 0.2s, transform 0.1s;
+}
+
+#restartBtn:hover {
+    background: linear-gradient(90deg, #ff8800 0%, #ff4444 100%);
+    transform: scale(1.06);
+}
+
+#instructions {
+    position: absolute;
+    left: 30px;
+    right: auto;
+    bottom: 30px;
+    transform: none;
+    color: #fff;
+    font-size: 1.1em;
+    z-index: 100;
+    background: rgba(30, 30, 30, 0.7);
+    padding: 10px 30px;
+    border-radius: 8px;
+    letter-spacing: 1.5px;
+    border: 1.5px solid #00eaff;
+    box-shadow: 0 2px 12px rgba(0, 234, 255, 0.08);
+}
+
+/* Speedometer styles */
+#speedometerContainer {
+    position: absolute;
+    left: 50%;
+    bottom: 40px;
+    transform: translateX(-50%);
+    z-index: 110;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#speedometer {
+    width: 160px;
+    height: 90px;
+    background: rgba(30, 30, 30, 0.9);
+    border-radius: 0 0 90px 90px / 0 0 120px 120px;
+    border-bottom: 4px solid #00eaff;
+    border-left: 4px solid #00eaff;
+    border-right: 4px solid #00eaff;
+    box-shadow: 0 2px 16px rgba(0, 234, 255, 0.13);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+#speedValue {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    font-size: 2.2em;
+    color: #00eaff;
+    font-weight: bold;
+    text-shadow: 0 2px 8px #000;
+}
+
+#speedLabel {
+    position: absolute;
+    left: 50%;
+    bottom: 0px;
+    transform: translateX(-50%);
+    font-size: 1em;
+    color: #fff;
+    letter-spacing: 2px;
+}
+
+
+/* Day/Night button styles */
+#dayNightBtn {
+    position: absolute;
+    top: 32px;
+    right: 40px;
+    z-index: 120;
+    background: linear-gradient(90deg, #222 0%, #00eaff 100%);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 54px;
+    height: 54px;
+    font-size: 1.7em;
+    cursor: pointer;
+    box-shadow: 0 2px 12px rgba(0, 234, 255, 0.13);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.1s;
+}
+
+#dayNightBtn:hover {
+    background: linear-gradient(90deg, #00eaff 0%, #222 100%);
+    transform: scale(1.08);
+}
+
+#seasonBtn {
+    position: absolute;
+    top: 98px;
+    /* 32px + 54px + 12px gap */
+    right: 40px;
+    z-index: 130;
+    background: linear-gradient(90deg, #222 0%, #00eaff 100%);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 54px;
+    height: 54px;
+    font-size: 1.5em;
+    cursor: pointer;
+    box-shadow: 0 2px 12px rgba(0, 234, 255, 0.13);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.1s;
+}
+
+#seasonBtn:hover {
+    background: linear-gradient(90deg, #00eaff 0%, #222 100%);
+    transform: scale(1.08);
+}
+
+@media (max-width: 600px) {
+    #hud {
+        font-size: 16px;
+        padding: 10px 10px;
+        left: 10px;
+        top: 10px;
+    }
+
+    #gameOver {
+        padding: 20px 10px 15px 10px;
+    }
+
+    #instructions {
+        font-size: 0.95em;
+        padding: 8px 10px;
+    }
+
+    #speedometer {
+        width: 110px;
+        height: 60px;
+    }
+
+    /* scale down needle for small screens */
+    #needle {
+        height: 42px;
+        bottom: 12px;
+    }
+
+    #dayNightBtn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2em;
+        top: 10px;
+        right: 10px;
+    }
+
+    #seasonBtn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1em;
+        top: 58px;
+        /* 10px + 40px + 8px gap */
+        right: 10px;
+    }
+}
+
+#controlsBox {
+    background: rgba(30, 30, 30, 0.85);
+    border-radius: 12px;
+    padding: 15px 25px;
+    border: 2px solid #00eaff;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.control-row {
+    display: flex;
+    align-items: center;
+    margin: 8px 0;
+    color: #fff;
+}
+
+.arrow-icon {
+    font-size: 20px;
+    margin-right: 15px;
+    color: #00eaff;
+    font-weight: bold;
+}
+
+.control-label {
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.rain-drop {
+    position: absolute;
+    pointer-events: none;
+    width: 2px;
+    height: 18px;
+    background: linear-gradient(to bottom, #aeeaff 0%, #00eaff 100%);
+    opacity: 0.7;
+    border-radius: 1px;
+    z-index: 2000;
+    animation: rain-fall 0.7s linear infinite;
+}
+
+@keyframes rain-fall {
+    0% {
+        transform: translateY(-30px);
+    }
+
+    100% {
+        transform: translateY(100vh);
+    }
+}

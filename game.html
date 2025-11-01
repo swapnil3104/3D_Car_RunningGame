@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Car Runner Game</title>
+    <link href="https://fonts.googleapis.com/css?family=Orbitron:700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <div id="hud">
+            <div>Score <span id="score">0</span></div>
+            <div>Time <span id="time">0</span> <span style="font-size:14px;color:#fff;">s</span></div>
+            <!-- Number of enemy cars successfully avoided -->
+            <div>Enemies <span id="enemiesAvoided">0</span></div>
+        </div>
+        <div id="speedometerContainer">
+            <div id="speedometer">
+                <!-- Numeric speed display (km/h) -->
+                <span id="speedValue">0</span>
+                <span id="speedLabel">km/h</span>
+                <!-- Needle element: rotated by JS to indicate speed visually -->
+                <div id="needle" aria-hidden="true"></div>
+            </div>
+        </div>
+        <button id="dayNightBtn" title="Toggle Day/Night">🌙</button>
+        <button id="seasonBtn" title="Toggle Season">🌦️</button>
+        <div id="gameOver">
+            <h2>Game Over!</h2>
+            <p>Final Score: <span id="finalScore">0</span></p>
+            <p>Survival Time: <span id="finalTime">0</span> seconds</p>
+            <button id="restartBtn">Restart Game</button>
+        </div>
+        <div id="instructions" style="left:30px; right:auto; bottom:30px; transform:none; padding:0; background:none; border:none; box-shadow:none;">
+            <div id="controlsBox">
+                <div class="control-row">
+                    <span class="arrow-icon">↑</span>
+                    <span class="control-label">Accelerate (W / Up Arrow)</span>
+                </div>
+                <div class="control-row">
+                    <span class="arrow-icon">←</span>
+                    <span class="control-label">Left (A / Left Arrow)</span>
+                </div>
+                <div class="control-row">
+                    <span class="arrow-icon">→</span>
+                    <span class="control-label">Right (D / Right Arrow)</span>
+                </div>
+                <div class="control-row">
+                    <span class="arrow-icon">↓</span>
+                    <span class="control-label">Brake (S / Down Arrow)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

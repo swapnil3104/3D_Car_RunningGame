@@ -3,56 +3,217 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3D Car Runner Game</title>
-    <link href="https://fonts.googleapis.com/css?family=Orbitron:700&display=swap" rel="stylesheet">
+    <title>TURBO OVERDRIVE 3D - AAA Arcade Racing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div id="gameContainer">
+        <!-- Floating Text Container for Score & Drift Popups -->
+        <div id="floatingTextContainer"></div>
+
+        <!-- 3D Start / Main Menu Screen Overlay -->
+        <div id="mainMenu" class="overlay-screen active">
+            <div class="menu-content">
+                <div class="game-logo">
+                    <h1>TURBO <span>OVERDRIVE</span></h1>
+                    <p class="subtitle">3D HIGH-OCTANE ARCADE RACER</p>
+                </div>
+
+                <div class="menu-actions">
+                    <button id="mainStartBtn" class="primary-btn pulse">🎮 START RACE</button>
+                    <button id="mainModeBtn" class="menu-btn">⏱️ MODE: <span id="currentModeLabel">ENDLESS HIGHWAY</span></button>
+                    <button id="mainTrackBtn" class="menu-btn">🗺️ TRACK: <span id="currentTrackLabel">NEON CYBER CITY</span></button>
+                    <button id="mainGarageBtn" class="menu-btn">🏎️ GARAGE / CARS</button>
+                    <button id="mainAudioBtn" class="menu-btn">🔊 SOUND: ON</button>
+                </div>
+
+                <div class="menu-footer">
+                    <span>BEST SCORE: <strong id="menuHighScore">0</strong></span>
+                    <span>COINS: <strong id="menuCoins">💎 0</strong></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Track Selection Modal -->
+        <div id="trackModal" class="modal">
+            <div class="modal-content">
+                <h2>🗺️ SELECT RACING TRACK</h2>
+                <div class="track-grid">
+                    <div class="track-card selected" data-track="cyber">
+                        <div class="track-preview cyber-bg">🌆</div>
+                        <h3>Neon Cyber City</h3>
+                        <p>Night skylines, wet asphalt & neon lights.</p>
+                    </div>
+                    <div class="track-card" data-track="sunset">
+                        <div class="track-preview sunset-bg">🌅</div>
+                        <h3>Sunset Highway</h3>
+                        <p>Golden hour coastline, palm trees & warm haze.</p>
+                    </div>
+                    <div class="track-card" data-track="snow">
+                        <div class="track-preview snow-bg">🏔️</div>
+                        <h3>Alpine Snow Pass</h3>
+                        <p>Icy turns, pine trees & falling snow particles.</p>
+                    </div>
+                    <div class="track-card" data-track="volcano">
+                        <div class="track-preview volcano-bg">🌋</div>
+                        <h3>Volcanic Canyon</h3>
+                        <p>Dark rock formations & glowing magma cracks.</p>
+                    </div>
+                </div>
+                <button id="closeTrackBtn" class="action-btn">CONFIRM TRACK</button>
+            </div>
+        </div>
+
+        <!-- Vehicle Garage Modal -->
+        <div id="garageModal" class="modal">
+            <div class="modal-content">
+                <h2>🏎️ VEHICLE GARAGE & TUNING</h2>
+                <div class="car-selector-grid">
+                    <div class="car-card selected" data-car="apex">
+                        <div class="car-icon">⚡</div>
+                        <h3>Apex Hypercar</h3>
+                        <p class="car-desc">Balanced high-speed beast with active wing.</p>
+                        <div class="stat-bar"><span style="width:85%"></span></div>
+                        <small>Max Speed: 210 KM/H</small>
+                    </div>
+                    <div class="car-card" data-car="cyber">
+                        <div class="car-icon">🚀</div>
+                        <h3>Cyber GT</h3>
+                        <p class="car-desc">Futuristic dual-tone neon racer.</p>
+                        <div class="stat-bar"><span style="width:95%"></span></div>
+                        <small>Max Speed: 235 KM/H</small>
+                    </div>
+                    <div class="car-card" data-car="muscle">
+                        <div class="car-icon">💪</div>
+                        <h3>Viper Muscle</h3>
+                        <p class="car-desc">Heavy torque beast built for power drifts.</p>
+                        <div class="stat-bar"><span style="width:75%"></span></div>
+                        <small>Max Speed: 195 KM/H</small>
+                    </div>
+                    <div class="car-card" data-car="hover">
+                        <div class="car-icon">🛸</div>
+                        <h3>Hover Ghost</h3>
+                        <p class="car-desc">Levitating anti-grav drive. Immune to potholes!</p>
+                        <div class="stat-bar"><span style="width:90%"></span></div>
+                        <small>Max Speed: 220 KM/H</small>
+                    </div>
+                </div>
+
+                <div class="color-picker-section">
+                    <label>NEON BODY PAINT:</label>
+                    <div class="color-options">
+                        <button class="color-btn active" data-color="0x00eaff" style="background:#00eaff"></button>
+                        <button class="color-btn" data-color="0xff0055" style="background:#ff0055"></button>
+                        <button class="color-btn" data-color="0xffea00" style="background:#ffea00"></button>
+                        <button class="color-btn" data-color="0x00ff66" style="background:#00ff66"></button>
+                        <button class="color-btn" data-color="0xaa00ff" style="background:#aa00ff"></button>
+                    </div>
+                </div>
+
+                <button id="closeGarageBtn" class="action-btn">BACK TO MENU</button>
+            </div>
+        </div>
+
+        <!-- In-Game HUD Overlay -->
         <div id="hud">
-            <div>Score <span id="score">0</span></div>
-            <div>Time <span id="time">0</span> <span style="font-size:14px;color:#fff;">s</span></div>
-            <!-- Number of enemy cars successfully avoided -->
-            <div>Enemies <span id="enemiesAvoided">0</span></div>
-        </div>
-        <div id="speedometerContainer">
-            <div id="speedometer">
-                <!-- Numeric speed display (km/h) -->
-                <span id="speedValue">0</span>
-                <span id="speedLabel">km/h</span>
-                <!-- Needle element: rotated by JS to indicate speed visually -->
-                <div id="needle" aria-hidden="true"></div>
-            </div>
-        </div>
-        <button id="dayNightBtn" title="Toggle Day/Night">🌙</button>
-        <button id="seasonBtn" title="Toggle Season">🌦️</button>
-        <div id="gameOver">
-            <h2>Game Over!</h2>
-            <p>Final Score: <span id="finalScore">0</span></p>
-            <p>Survival Time: <span id="finalTime">0</span> seconds</p>
-            <button id="restartBtn">Restart Game</button>
-        </div>
-        <div id="instructions" style="left:30px; right:auto; bottom:30px; transform:none; padding:0; background:none; border:none; box-shadow:none;">
-            <div id="controlsBox">
-                <div class="control-row">
-                    <span class="arrow-icon">↑</span>
-                    <span class="control-label">Accelerate (W / Up Arrow)</span>
+            <!-- Top HUD Panel -->
+            <div id="topHud">
+                <div class="hud-box">
+                    <span class="hud-title">SCORE</span>
+                    <span id="score">0</span>
                 </div>
-                <div class="control-row">
-                    <span class="arrow-icon">←</span>
-                    <span class="control-label">Left (A / Left Arrow)</span>
+                <div class="hud-box">
+                    <span class="hud-title">DRIFT SCORE</span>
+                    <span id="driftScore">0</span>
                 </div>
-                <div class="control-row">
-                    <span class="arrow-icon">→</span>
-                    <span class="control-label">Right (D / Right Arrow)</span>
+                <div class="hud-box" id="timeBox">
+                    <span class="hud-title">TIME / CHECKPOINT</span>
+                    <div><span id="time">0</span><span class="unit">s</span></div>
                 </div>
-                <div class="control-row">
-                    <span class="arrow-icon">↓</span>
-                    <span class="control-label">Brake (S / Down Arrow)</span>
+                <div class="hud-box">
+                    <span class="hud-title">COINS</span>
+                    <span id="coinCount">💎 0</span>
                 </div>
             </div>
+
+            <!-- Active Powerup Badges -->
+            <div id="powerupBar">
+                <div id="shieldBadge" class="badge hidden">🛡️ SHIELD ACTIVE</div>
+                <div id="magnetBadge" class="badge hidden">🧲 MAGNET (<span id="magnetTimer">0</span>s)</div>
+                <div id="slowBadge" class="badge hidden">⏳ TIME WARP (<span id="slowTimer">0</span>s)</div>
+                <div id="driftBadge" class="badge drift-active hidden">🔥 DRIFTING x<span id="driftMult">1.0</span></div>
+            </div>
+
+            <!-- Top Right Action Controls -->
+            <div id="hudActionBtns">
+                <button id="pauseBtn" title="Pause Game (ESC / P)">⏸️</button>
+            </div>
+
+            <!-- Interactive Minimap Radar -->
+            <div id="minimapContainer">
+                <canvas id="minimapCanvas" width="140" height="140"></canvas>
+                <div class="minimap-label">RADAR</div>
+            </div>
+
+            <!-- Tachometer / Speedometer Dashboard -->
+            <div id="dashboard">
+                <div id="nitroBarContainer">
+                    <span class="nitro-label">NITRO (SHIFT / SPACE)</span>
+                    <div class="nitro-track"><div id="nitroFill"></div></div>
+                </div>
+
+                <div id="speedometerDial">
+                    <div id="gearDisplay">GEAR <span id="gearValue">1</span></div>
+                    <div id="speedDisplay"><span id="speedValue">0</span> <small>KM/H</small></div>
+                    <div id="rpmBarTrack"><div id="rpmBarFill"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Menu Modal -->
+        <div id="pauseModal" class="modal">
+            <div class="modal-content">
+                <h2>⏸️ GAME PAUSED</h2>
+                <div class="pause-actions">
+                    <button id="resumeBtn" class="primary-btn">RESUME RACE</button>
+                    <button id="restartPauseBtn" class="menu-btn">RESTART RACE</button>
+                    <button id="exitMenuBtn" class="secondary-btn">EXIT TO MAIN MENU</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over / Results Screen -->
+        <div id="gameOver" class="modal">
+            <div class="modal-content results-modal">
+                <div id="gradeBadge" class="rank-badge">RANK S</div>
+                <h2>RACE COMPLETED!</h2>
+                
+                <div class="results-grid">
+                    <div class="result-item"><span>FINAL SCORE:</span> <strong id="finalScore">0</strong></div>
+                    <div class="result-item"><span>HIGH SCORE:</span> <strong id="finalHighScore">0</strong></div>
+                    <div class="result-item"><span>SURVIVAL TIME:</span> <strong id="finalTime">0</strong>s</div>
+                    <div class="result-item"><span>BEST DRIFT:</span> <strong id="finalDrift">0</strong> PTS</div>
+                    <div class="result-item"><span>COINS GAINED:</span> <strong id="finalCoins">0</strong> 💎</div>
+                    <div class="result-item"><span>CARS AVOIDED:</span> <strong id="finalAvoided">0</strong></div>
+                </div>
+
+                <div class="results-buttons">
+                    <button id="restartGameBtn" class="primary-btn">RACE AGAIN</button>
+                    <button id="returnMenuBtn" class="secondary-btn">MAIN MENU</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Driving Controls Helper Box -->
+        <div id="controlsBox">
+            <div class="ctrl-row"><span>W / ↑</span> Accelerate</div>
+            <div class="ctrl-row"><span>A / D / ← / →</span> Steer Left / Right</div>
+            <div class="ctrl-row"><span>SPACE / S</span> Brake / <strong>DRIFT MODE</strong></div>
+            <div class="ctrl-row"><span>SHIFT</span> 🔥 Nitro Boost</div>
         </div>
     </div>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="script.js"></script>
 </body>
